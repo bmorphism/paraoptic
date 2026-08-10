@@ -1,0 +1,220 @@
+<title>paraoptic — validation dossier</title>
+<style>
+  :root{
+    --ground:#F4F6F8; --panel:#FFFFFF; --ink:#1A2028; --muted:#5A6572;
+    --accent:#2B5B8A; --ok:#2E7D4F; --warn:#B07818; --bad:#A8402F;
+    --line:#DCE1E6; --code-bg:#1E242C; --code-ink:#D8DEE6;
+    --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+    --serif:Charter,'Bitstream Charter',Georgia,serif;
+  }
+  html{background:var(--ground);color:var(--ink);font-family:var(--serif);line-height:1.55}
+  body{margin:0;padding:0 20px 96px}
+  .wrap{max-width:960px;margin:0 auto}
+  header.top{padding:56px 0 28px;border-bottom:2px solid var(--ink)}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+  h1{font-family:var(--mono);font-weight:800;font-size:clamp(26px,4.5vw,40px);letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+  .verdict{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ok);border:1.5px solid var(--ok);padding:5px 12px;border-radius:3px;margin-top:6px}
+  .verdict::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
+  .sub{color:var(--muted);max-width:65ch;margin:14px 0 0;font-size:15.5px}
+  h2{font-family:var(--mono);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;margin:56px 0 6px;color:var(--ink)}
+  h2 .n{color:var(--accent);margin-right:10px}
+  .h2sub{color:var(--muted);font-size:14.5px;max-width:68ch;margin:0 0 18px}
+  table{border-collapse:collapse;width:100%;font-size:14px;background:var(--panel)}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line)}
+  th{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 14px;border-bottom:2px solid var(--ink);background:var(--panel)}
+  td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td.mono,th.mono{font-family:var(--mono);font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .chip{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;padding:2px 8px;border-radius:3px;white-space:nowrap}
+  .chip.ok{color:var(--ok);background:#E6F1EA}
+  .chip.warn{color:var(--warn);background:#F6EEDD}
+  .chip.bad{color:var(--bad);background:#F4E4E0}
+  .chip.plain{color:var(--accent);background:#E7EDF4}
+  pre{background:var(--code-bg);color:var(--code-ink);font-family:var(--mono);font-size:12.5px;line-height:1.6;padding:16px 18px;overflow-x:auto;margin:0;border-radius:4px}
+  pre .cm{color:#7E8A99}
+  .stmt{margin:0 0 22px}
+  .stmt .cap{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:0 0 6px}
+  .stmt .cap .name{font-family:var(--mono);font-weight:700;font-size:13.5px}
+  .stmt .note{color:var(--muted);font-size:13.5px;margin:6px 0 0;max-width:70ch}
+  .filehead{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin:34px 0 14px;padding-top:8px;border-top:1px solid var(--line)}
+  .filehead .f{font-family:var(--mono);font-weight:800;font-size:16px}
+  .filehead .meta{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px}
+  .card{background:var(--panel);border:1px solid var(--line);padding:16px 18px}
+  .card h3{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px;color:var(--accent)}
+  .card p{margin:0;font-size:14px;color:var(--ink)}
+  footer{margin-top:72px;border-top:2px solid var(--ink);padding-top:18px;font-family:var(--mono);font-size:11.5px;color:var(--muted);line-height:2}
+  a{color:var(--accent)}
+  a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow">~/worlds/paraoptic · Para(C) · Optic(C) · Para(Optic(C))</p>
+  <h1>Validation dossier</h1>
+  <span class="verdict">validated — fixpoint reached by measurement</span>
+  <p class="sub">Six artifacts, three provers, six validation layers. Every claim on this page
+  is either a verbatim statement from a file that compiles, or a measured outcome of a probe.
+  Findings across all layers: <strong>zero in the mathematics</strong>; sixteen in prose describing it —
+  all fixed, the fixes re-refereed to <em>clean</em>.</p>
+</header>
+
+<h2><span class="n">§1</span>The validation ledger</h2>
+<p class="h2sub">Layers are ordered as run — each probes what the previous cannot see.</p>
+<div class="tablewrap"><table>
+  <tr><th class="mono">#</th><th>layer</th><th>probe</th><th>outcome</th></tr>
+  <tr><td class="mono">1</td><td>Mechanical</td><td>cold recompile, all 6 artifacts, caches deleted</td><td><span class="chip ok">all exit 0</span></td></tr>
+  <tr><td class="mono">2</td><td>Structural</td><td>quotient non-degeneracy, GHWZ composition fidelity, Nash shape, cross-prover statement identity</td><td><span class="chip ok">referee-verified</span></td></tr>
+  <tr><td class="mono">3</td><td>Statement fidelity</td><td>5 hostile referees, statements vs README claims</td><td><span class="chip ok">0 critical · 0 major</span> <span class="chip warn">3 minor → fixed</span></td></tr>
+  <tr><td class="mono">4</td><td>Mutation</td><td>5 deliberate breaks, recompile, demand failure</td><td><span class="chip ok">5/5 mutants killed</span></td></tr>
+  <tr><td class="mono">5</td><td>Documentation re-referee</td><td>corrected README re-audited, counts recomputed by the referee</td><td><span class="chip warn">3 residuals → fixed</span> <span class="chip ok">micro-pass: clean</span></td></tr>
+  <tr><td class="mono">6</td><td>Cross-version</td><td>all 4 Lean files on Lean 4.31.0 (vs pinned 4.28.0)</td><td><span class="chip ok">exit 0, zero edits</span></td></tr>
+  <tr><td class="mono">7</td><td>External kernel</td><td><code>lean4checker</code> v4.28.0 (built from source at the matching tag): full environment replay through an independent minimal kernel, all 4 modules</td><td><span class="chip ok">no problems found</span></td></tr>
+</table></div>
+
+<h2><span class="n">§2</span>The statements, verbatim</h2>
+<p class="h2sub">The core declarations as they appear in source. Profile chips are read off
+<code>#print axioms</code> output, not asserted. Amber chips mark referee-imposed scope caveats —
+they are part of the record.</p>
+
+<div class="filehead"><span class="f">ParaOptic.lean</span><span class="meta">T1–T16 · 40 audited: 22 axiom-free, 18 × [Quot.sound] · Lean 4.28.0 &amp; 4.31.0</span></div>
+
+<div class="stmt">
+  <div class="cap"><span class="name">OpticRep.Slide</span><span class="chip plain">the generator</span></div>
+  <pre>inductive Slide : OpticRep A A' B B' → OpticRep A A' B B' → Prop
+  | step {M N : Type u} (r : M → N) (f : A → M × B) (b : N × B' → A') :
+      Slide ⟨M, f, fun mb => b (r mb.1, mb.2)⟩ ⟨N, fun a => (r (f a).1, (f a).2), b⟩</pre>
+  <p class="note">One sliding step across r : M → N — the coend ∫^M as a quotient. Everything below is downstream of this.</p>
+</div>
+
+<div class="stmt">
+  <div class="cap"><span class="name">T1 · opticEquivLens</span><span class="chip ok">Quot.sound only</span></div>
+  <pre>def opticEquivLens : SimpleEquiv (Optic A A' B B') (Lens A A' B B')
+<span class="cm">-- left_inv: ONE Quot.sound, r := π₁ ∘ fwd;  right_inv: rfl</span></pre>
+</div>
+
+<div class="stmt">
+  <div class="cap"><span class="name">T2b · plaxCollapse</span><span class="chip ok">Quot.sound only</span></div>
+  <pre>theorem plaxCollapse (f g : ParaRep A B) :
+    Quot.mk (@PLax A B) f = Quot.mk (@PLax A B) g
+<span class="cm">-- the lax quotient of Para is PROVABLY trivial: the iso-quotient design choice is a theorem</span></pre>
+</div>
+
+<div class="stmt">
+  <div class="cap"><span class="name">T7 · dd_nash / cc_not_nash</span><span class="chip ok">no axioms</span></div>
+  <pre>theorem dd_nash : pd.eqm pdCtx (true, true)            <span class="cm">-- by decide</span>
+theorem cc_not_nash : ¬ pd.eqm pdCtx (false, false)    <span class="cm">-- one refuting deviation</span>
+<span class="cm">-- pd := tensorRep (argmaxDecision …) (argmaxDecision …): the eqm predicate is
+-- GENERATED by ⊗ (frozen-opponent shape, per GHWZ), not written for PD</span></pre>
+</div>
+
+<div class="stmt">
+  <div class="cap"><span class="name">T14 · bi_play</span><span class="chip ok">no axioms — rfl</span></div>
+  <pre>theorem bi_play (ε : Sel X R) (δ : Sel Y R) (q : X × Y → R) :
+    (compRep (selDecision ε) (hdDecision δ)).play (biProfile ε δ q, PUnit.unit)
+      = prodSel ε δ q := rfl</pre>
+  <p class="note">Sequential game composition and the Escardó–Oliva selection product are one computation — the kernel cannot tell them apart.</p>
+</div>
+
+<div class="stmt">
+  <div class="cap"><span class="name">T16 · glue_iff_agree</span><span class="chip ok">no axioms</span><span class="chip warn">[DecidablePred P₁] — constructive side condition</span></div>
+  <pre>theorem glue_iff_agree [DecidablePred P₁]
+    (s₁ : {i // P₁ i} → V) (s₂ : {i // P₂ i} → V) :
+    (∃ g : {i // P₁ i ∨ P₂ i} → V,
+        (∀ (i : I) (h : P₁ i), g ⟨i, Or.inl h⟩ = s₁ ⟨i, h⟩) ∧
+        (∀ (i : I) (h : P₂ i), g ⟨i, Or.inr h⟩ = s₂ ⟨i, h⟩))
+      ↔ ∀ (i : I) (h₁ : P₁ i) (h₂ : P₂ i), s₁ ⟨i, h₁⟩ = s₂ ⟨i, h₂⟩</pre>
+  <p class="note">Fast-path soundness (⇐) and safety (⇒) of quorum gluing, in one iff.</p>
+</div>
+
+<div class="filehead"><span class="f">Tambara.lean</span><span class="meta">10 audited: 1 axiom-free, 9 × [Quot.sound]</span></div>
+
+<div class="stmt">
+  <div class="cap"><span class="name">ProfRep · opticEquivProf</span><span class="chip ok">Quot.sound only</span><span class="chip warn">Boisseau–Gibbons form: per-boundary bijection; naturality in the boundary not stated</span></div>
+  <pre>structure ProfRep (A A' B B' : Type u) : Type (u + 2) where
+  act : ∀ (P : Type u → Type u → Type (u + 1)), TambaraOn P → (P B B' → P A A')
+  natural : ∀ {P Q : Type u → Type u → Type (u + 1)}
+      (tp : TambaraOn P) (tq : TambaraOn Q) (φ : TambaraMor tp tq) (t : P B B'),
+      φ.app (act P tp t) = act Q tq (φ.app t)
+
+def opticEquivProf (A A' B B' : Type u) :
+    SimpleEquiv (Optic A A' B B') (ProfRep A A' B B')
+
+def fromProf {A A' B B' : Type u} (ρ : ProfRep A A' B B') : Optic A A' B B' :=
+  ρ.act (P₁ B B') (rep₁Tambara B B') (Optic.idO B B')</pre>
+</div>
+
+<div class="filehead"><span class="f">DeltaLens.lean</span><span class="meta">21/21 audited declarations axiom-free — not even Quot.sound</span></div>
+
+<div class="stmt">
+  <div class="cap"><span class="name">deltaCodiscreteEquivVWB</span><span class="chip ok">no axioms — both roundtrips rfl</span></div>
+  <pre>structure VWBLens (X Y : Type u) : Type u where
+  get : X → Y
+  put : X × Y → X
+  get_put : ∀ x, put (x, get x) = x
+  put_get : ∀ x y, get (put (x, y)) = y
+  put_put : ∀ x y z, put (put (x, y), z) = put (x, z)
+
+def deltaCodiscreteEquivVWB (X Y : Type u) :
+    SimpleEquiv (DeltaLens (codisc X) (codisc Y)) (VWBLens X Y) where
+  toFun := DeltaLens.toVWB
+  invFun := VWBLens.toDelta
+  left_inv _ := rfl
+  right_inv _ := rfl</pre>
+  <p class="note">The three lens laws are the three cofunctor-lift laws at codiscrete categories.</p>
+</div>
+
+<div class="filehead"><span class="f">PolyComonoid.lean</span><span class="meta">45 audited: 40 axiom-free, 5 × [Quot.sound]</span></div>
+
+<div class="stmt">
+  <div class="cap"><span class="name">comonoidEquivCatOut · Comonoid.toSmallCat</span><span class="chip ok">capstone axiom-free</span><span class="chip warn">fixed-carrier structure bijection — not the full categorical equivalence</span></div>
+  <pre>structure Comonoid (p : Poly.{u}) : Type u where
+  counit : PolyHom p y
+  comult : PolyHom p (p ◁ p)
+  <span class="cm">… (pointwise counit/coassoc law families)</span>
+
+def comonoidEquivCatOut (p : Poly.{u}) :
+    SimpleEquiv (Comonoid p) (CatOut p)
+
+def Comonoid.toSmallCat {p : Poly.{u}} (M : Comonoid p) : SmallCat.{u} :=
+  (M.toCatOut).toSmallCat
+
+theorem toSmallCat_Hom {p : Poly.{u}} (C : CatOut p) (a b : p.pos) :
+    (C.toSmallCat).Hom a b = {d : p.dir a // C.cod d = b} := rfl</pre>
+</div>
+
+<div class="filehead"><span class="f">ParaOptic.agda · ParaOptic.dfy</span><span class="meta">Agda 2.8.0 --safe --without-K, 0 postulates · Dafny 4.11, 10 verified 0 errors 0 assumes</span></div>
+<p class="h2sub" style="margin-top:0">Verified profiles shown; source not reproduced here (referee-checked statement-identical to
+the Lean namesakes — Agda: <code>Slide</code> constructor and one-step collapse; Dafny: same
+frozen-opponent <code>IsNash</code> shape and PD matrix, absorption laws with empty bodies = the SMT analogue of <code>rfl</code>).</p>
+
+<h2><span class="n">§3</span>Mutation kill-table</h2>
+<p class="h2sub">Each mutant is a deliberate break on a copy of the source; validation demands the compile fail.
+A surviving mutant would mean a theorem insensitive to its own hypotheses. None survived.</p>
+<div class="tablewrap"><table>
+  <tr><th>mutant</th><th>break</th><th>died at</th><th class="mono">status</th></tr>
+  <tr><td class="mono">A</td><td>PD matrix corrupted (P: 3 → 6)</td><td><code>cc_not_nash</code> — decide disproved the proposition</td><td><span class="chip ok">killed</span></td></tr>
+  <tr><td class="mono">B</td><td>argmax → argmin</td><td><code>selBoolMax_attains</code></td><td><span class="chip ok">killed</span></td></tr>
+  <tr><td class="mono">C</td><td>SPE → reached-history-only Nash</td><td>T14 zone, 4 errors — the ∀-history quantifier is load-bearing for outcome uniqueness</td><td><span class="chip ok">killed</span></td></tr>
+  <tr><td class="mono">D</td><td><code>Attains</code> direction flipped</td><td>7 errors — the entire attainment ladder</td><td><span class="chip ok">killed</span></td></tr>
+  <tr><td class="mono">E</td><td><code>strength_dinat</code> removed from <code>TambaraOn</code></td><td><code>toProfAct_slide</code> — the coend-descent law, exactly where claimed</td><td><span class="chip ok">killed</span></td></tr>
+</table></div>
+
+<h2><span class="n">§4</span>What the referees changed</h2>
+<div class="cols">
+  <div class="card"><h3>Demoted</h3><p>T3: hom-level bijection at fixed (P,P′) — not the CGGWZ Learn category equivalence. Tambara: Boisseau–Gibbons per-boundary form. Ahman–Uustalu: fixed-carrier dictionary + object-level SmallCat repackaging.</p></div>
+  <div class="card"><h3>Documented</h3><p>T16's <code>[DecidablePred P₁]</code>; T14's selection-SPE (best-response only under <code>Attains</code>); T5 is one <code>Quot.sound</code> naming the generator; priority claims are survey provenance, not file properties.</p></div>
+  <div class="card"><h3>Killed earlier, kept on record</h3><p>GF(3) trit arithmetic on optic legs (variance is ℤ/2; the residual is a binder); optimizer-determinism-as-theorem; Optic = Copara∘Para as pseudomonad folklore.</p></div>
+  <div class="card"><h3>The meta-finding</h3><p>Across six layers: zero findings in the mathematics, sixteen in prose about it — three of them in prose written as corrections. The proofs constrain; the narrator drifts; the audit belongs on whoever is talking.</p></div>
+</div>
+
+<footer>
+  session 2026-07-02 → 06 · /loop, ultracode<br>
+  lean 4.28.0 (pinned release binary) + 4.31.0 (elan, cross-version) · agda 2.8.0 · dafny 4.11.0<br>
+  verify: <code>lean &lt;file&gt;.lean</code> · <code>agda --safe --without-K ParaOptic.agda</code> · <code>dafny verify ParaOptic.dfy</code><br>
+  referees: wf_1833f3be (5 auditors) · wf_35a924c3 (re-referee) · wf_db6cd679 (micro-pass, clean)<br>
+  external kernel: lean4checker@v4.28.0 · LEAN_SYSROOT pinned to the matching toolchain · ParaOptic, Tambara, DeltaLens, PolyComonoid — all exit 0
+</footer>
+
+</div>
